@@ -8,6 +8,10 @@ from sklearn.model_selection import train_test_split
 from econml.dml import LinearDML, CausalForestDML
 from econml.cate_interpreter import SingleTreeCateInterpreter
 
+plt.rcParams["font.sans-serif"] = ["SimHei"]
+plt.rcParams['axes.unicode_minus'] = False  # 防止负号显示为方块
+
+
 # 参考链接：https://www.aidoczh.com/econml/_autosummary/econml.dml.CausalForestDML.html
 
 
@@ -62,9 +66,9 @@ print(ate_summary)  # 会显示效应值、标准误、z值、p值和置信区�
 cate_estimates = forest_dml.effect(X_test)
 plt.figure(figsize=(10, 6))
 sns.histplot(cate_estimates, kde=True)
-plt.title('Distribution of Conditional Average Treatment Effects (CATE)')
-plt.xlabel('Estimated Treatment Effect')
-plt.ylabel('Frequency')
+plt.title('条件平均处理效应（CATE）的分布')
+plt.xlabel('预计的干预效应')
+plt.ylabel('频次')
 plt.show()
 
 # 4. 获取CATE的推断结果（包含标准误和置信区间）

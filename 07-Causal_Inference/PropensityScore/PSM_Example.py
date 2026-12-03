@@ -4,6 +4,10 @@ import matplotlib.pyplot as plt
 from causal_curve import GPS_Classifier
 from sklearn.datasets import load_iris, load_wine, load_breast_cancer
 
+plt.rcParams["font.sans-serif"] = ["SimHei"]
+plt.rcParams['axes.unicode_minus'] = False  # 防止负号显示为方块
+
+
 # 参考链接：https://causal-curve.readthedocs.io/en/latest/GPS_Classifier.html
 
 # ==================== 1. 加载并准备数据 ====================
@@ -30,18 +34,18 @@ plt.figure(figsize=(10, 6))
 plt.plot(treatment_grid,
          point_estimate,
          color='blue',
-         label='Causal Effect Estimate (Probability)')
+         label='因果效应估计（概率）')
 
 plt.fill_between(treatment_grid,
                  lower_bound,
                  upper_bound,
                  color='blue',
                  alpha=0.2,
-                 label='95% Confidence Interval')
+                 label='95% 置信区间')
 
-plt.xlabel('Treatment Level')
-plt.ylabel('Potential Outcome Probability')
-plt.title('Causal Dose-Response Curve (Binary Outcome)')
+plt.xlabel('干预水平')
+plt.ylabel('潜在结果概率')
+plt.title('因果剂量反应曲线（二分类结果）')
 plt.legend()
 plt.grid(True, linestyle='--', alpha=0.6)
 plt.show()
