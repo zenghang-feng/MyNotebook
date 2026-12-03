@@ -1,0 +1,13 @@
+SELECT t.MAT_NO,
+       DATE_ADD(t.PROD_START_DATE, e1) AS production_date
+  FROM 
+       (
+       SELECT MATERIAL_NO AS MAT_NO,
+              WEIGHING_TIME AS PROD_START_DATE,
+              SAMPLING_TIME AS PROD_END_DATE
+         FROM ods_material
+        WHERE KIND = 'group'
+          AND DATEDIFF(SAMPLING_TIME , WEIGHING_TIME ) >= 1
+          AND MATERIAL_NO IN ('F226011730', 'F826007930')
+       ) t
+       LATERAL VIEW EXPLODE_NUMBERS(DATEDIFF(t.PROD_END_DATE, t.PROD_START_DATE) + 1) tmp AS e1
